@@ -2,5 +2,17 @@
   "name": "yj-market-data-center",
   "main": "src/index.js",
   "compatibility_date": "2026-12-29",
-  "workers_dev": true
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "yj-market-data-db",
+      "database_id": "26ee741d-b4d8-4148-85bf-08132ee1f747"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "* * * * *"
+    ]
+  }
 }
