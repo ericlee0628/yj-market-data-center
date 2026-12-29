@@ -32,6 +32,7 @@ export default {
    const u=new URL(request.url);
    if(!env.DB)return Response.json({error:"DB binding missing"},{status:503});
    const db=env.DB;
+   await init(db);
    const stats=await db.prepare("SELECT bar,COUNT(*) AS total,MIN(ts) AS first,MAX(ts) AS latest FROM candles WHERE exchange='OKX' AND instrument=? GROUP BY bar").bind(inst).all();
    const status=await db.prepare("SELECT * FROM collector_status").all();
    const now=Date.now();
